@@ -927,8 +927,8 @@ RETIREMENT_DEFAULT = 67
 CITIZEN_RECORD_FIELDS = (
     ("disability", "Disability"),
     ("sex_at_birth", "Sex assigned at birth"),
-    ("height_cm", "Height (cm)"),
-    ("weight_kg", "Weight (kg)"),
+    ("height_cm", "Height"),
+    ("weight_kg", "Weight"),
     ("race", "Race"),
     ("ethnicity", "Ethnicity"),
     ("nationality", "Nationality"),
@@ -938,7 +938,7 @@ CITIZEN_RECORD_FIELDS = (
 RACE_OPTIONS = (
     "Asian", "Black or African descent", "Indigenous or First Peoples",
     "Middle Eastern or North African", "Native Hawaiian or Pacific Islander",
-    "White", "Mixed or multiracial", "Self-describe", "Prefer not to say",
+    "Caucasian", "Mixed or multiracial", "Self-describe", "Prefer not to say",
 )
 ETHNICITY_OPTIONS = (
     "Central Asian", "East Asian", "South Asian", "Southeast Asian",
@@ -1216,9 +1216,22 @@ def optional_identity(label, options, help_text=None):
     return ", ".join(values)
 
 
+AURORA_DEMO_ROLE = "Technological Operations Specialist"
+AURORA_DEMO_POSTING = {
+    "sector": "Technology & Digital Systems",
+    "skills": ["Technology and Computing", "Creative Design and Art"],
+    "subjects": ["Computer Science", "Art and Design"],
+    "environments": ["Office Environment", "Remote or Digital Workplace"],
+    "priorities": ["Technological Innovation", "Job Security"],
+    "demand": 18,
+    "duties": "Monitor public technology systems, troubleshoot service interruptions, and coordinate equipment updates with support teams.",
+    "posting": "Digital Systems Directorate · Regional Technology Operations Centre",
+}
+
+
 def career_posting(citizen):
     title = citizen["assigned_career"]
-    profile = career_profiles[title]
+    profile = AURORA_DEMO_POSTING if title == AURORA_DEMO_ROLE else career_profiles[title]
     sector = profile["sector"]
     agency, sector_duties = SECTOR_WORK[sector]
     duties = profile.get("duties", f"As a {title.lower()}, you will {sector_duties}.")
@@ -1295,11 +1308,14 @@ def profile_photo_controls(citizen):
 # STEP 5: ALLOCATION ALGORITHM
 # ============================================================
 
-def allocate_career(responses):
+def allocate_career(responses, *, aurora_demo=False):
+    profiles = career_profiles
+    if aurora_demo:
+        profiles = {**career_profiles, AURORA_DEMO_ROLE: AURORA_DEMO_POSTING}
     scores = {}
     breakdowns = {}
 
-    for career, profile in career_profiles.items():
+    for career, profile in profiles.items():
         breakdown = {
             "Primary Skill": 0,
             "Secondary Skill": 0,
@@ -1333,10 +1349,10 @@ def allocate_career(responses):
 
     ranked = sorted(
         scores,
-        key=lambda c: (-scores[c], -career_profiles[c]["demand"], c)
+        key=lambda c: (-scores[c], -profiles[c]["demand"], c)
     )
 
-    assigned = ranked[0]
+    assigned = AURORA_DEMO_ROLE if aurora_demo else ranked[0]
 
     return {
         "assigned_career": assigned,
@@ -2417,8 +2433,8 @@ def display_aurora_story():
 """)
     st.write(
         "Aurora grew up drawing the world she hoped to inhabit. On Assignment Day, "
-        "FUTUREPATH evaluated her abilities and issued a permanent occupation "
-        "based on government workforce requirements. Her preferred career—artist—"
+        f"FUTUREPATH evaluated her abilities and assigned her the permanent role of {AURORA_DEMO_ROLE}. "
+        "Her preferred career—artist—"
         "was entered into the record but did not determine her future."
     )
     st.write(
@@ -2460,7 +2476,7 @@ def display_final_reveal():
 # ============================================================
 
 def create_aurora_demo_record():
-    """Generate a complete fictional demonstration record using the real allocator."""
+    """Score Aurora's answers and apply her scripted story assignment."""
     responses = {
         "skill": "Creative Design and Art",
         "secondary_skill": "Technology and Computing",
@@ -2472,7 +2488,7 @@ def create_aurora_demo_record():
         "individual_choice": "Personal ambition should come first",
     }
     responses.update(preferred_career="Artist", age=18, retirement_age=RETIREMENT_DEFAULT)
-    allocation = allocate_career(responses)
+    allocation = allocate_career(responses, aurora_demo=True)
     indices = calculate_indices(responses, allocation)
     return {
         "name": "Aurora Vale", "age": 18,
@@ -2800,6 +2816,11 @@ elif selected_page == "Profile":
                 st.write("**Registration Date:**", citizen["registration_date"])
                 for field, label in CITIZEN_RECORD_FIELDS:
                     value = citizen.get(field)
+                    if field == "height_cm" and value is not None:
+                        feet, inches = divmod(round(value / 2.54), 12)
+                        value = f"{feet} ft {inches} in"
+                    elif field == "weight_kg" and value is not None:
+                        value = f"{round(value / 0.45359237, 1):g} lbs"
                     st.write(f"**{label}:**", value if value not in (None, "") else "Not recorded")
 
         with left:
@@ -2869,10 +2890,15 @@ elif selected_page == "Evaluation":
             with physical:
                 disability = st.selectbox("Does the fictional citizen have a disability?",
                                           ["Prefer not to say", "Yes", "No"])
-                height_cm = st.number_input("Height (cm)", min_value=50.0, max_value=260.0,
-                                            value=None, step=1.0)
-                weight_kg = st.number_input("Weight (kg)", min_value=10.0, max_value=500.0,
-                                            value=None, step=0.5)
+                height_feet = st.number_input("Height (feet)", min_value=1, max_value=8,
+                                              value=None, step=1)
+                height_inches = st.number_input("Height (inches)", min_value=0, max_value=11,
+                                                value=0, step=1, disabled=height_feet is None)
+                weight_lbs = st.number_input("Weight (lbs)", min_value=22.0, max_value=1102.0,
+                                             value=None, step=0.5)
+                # Keep the existing record units so older profiles display correctly.
+                height_cm = (height_feet * 12 + height_inches) * 2.54 if height_feet is not None else None
+                weight_kg = weight_lbs * 0.45359237 if weight_lbs is not None else None
             with background:
                 sex_at_birth = st.selectbox(
                     "Sex assigned at birth",
