@@ -3233,8 +3233,14 @@ elif selected_page == "Resources":
 render("""
 <style>
 .fp-page-footer {
-    margin-top: 3rem;
-    padding: 1.2rem 0 .5rem;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    box-sizing: border-box;
+    padding: .75rem 1.5rem calc(.75rem + env(safe-area-inset-bottom));
+    background: var(--fp-bg);
     border-top: 1px solid var(--fp-border);
     display: flex;
     flex-wrap: wrap;
@@ -3245,12 +3251,16 @@ render("""
     line-height: 1.7;
     letter-spacing: .04em;
 }
+.stMain .block-container,
+[data-testid="stMainBlockContainer"] {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
 .fp-page-footer strong {
     color: var(--fp-text);
     font-weight: 600;
 }
 @media (max-width: 600px) {
-    .fp-page-footer { flex-direction: column; margin-top: 2rem; }
+    .fp-page-footer { flex-direction: column; gap: .2rem; padding-left: 1rem; padding-right: 1rem; }
 }
 </style>
 <footer class="fp-page-footer" aria-label="Project credits and copyright">
