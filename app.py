@@ -369,7 +369,12 @@ section[data-testid="stSidebar"] {
     min-width: 286px;
 }
 section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
-    padding: 20px 15px 16px;
+    padding: 0 15px 16px;
+}
+section[data-testid="stSidebar"] { top:0 !important; height:100dvh !important; }
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top:0; }
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] {
+    min-height:0; height:2.5rem; padding:.25rem .75rem;
 }
 .fp-side-brand { display:flex; gap:12px; align-items:center; padding:7px 3px 15px; }
 .fp-side-emblem { width:45px; height:45px; flex-shrink:0; }
@@ -479,10 +484,6 @@ THEME = {
 
 INLINE_COLORS = {'#0e1b2b': 'var(--fp-bg)', '#142438': 'var(--fp-bg)', '#101e30': 'var(--fp-bg)', '#111d24': 'var(--fp-bg)', '#17283a': 'var(--fp-panel)', '#1b2e43': 'var(--fp-panel)', '#211b2d': 'var(--fp-panel)', '#24374a': 'var(--fp-raised)', '#20344b': 'var(--fp-raised)', '#31445e': 'var(--fp-raised)', '#26384e': 'var(--fp-raised)', '#34475e': 'var(--fp-raised)', '#192d36': 'var(--fp-raised)', '#301f31': 'var(--fp-raised)', '#e8e9ec': 'var(--fp-text)', '#f1f2f7': 'var(--fp-text)', '#f0e9ff': 'var(--fp-text)', '#c5cfdb': 'var(--fp-text)', '#c0d3e2': 'var(--fp-text)', '#b8c9d9': 'var(--fp-text)', '#b095f2': 'var(--fp-accent)', '#c4b0fa': 'var(--fp-accent)', '#c6b2fa': 'var(--fp-accent)', '#b1a2cf': 'var(--fp-accent)', '#d9b8ff': 'var(--fp-accent)', '#8c9fad': 'var(--fp-muted)', '#91a2b6': 'var(--fp-muted)', '#8798ad': 'var(--fp-muted)', '#64778c': 'var(--fp-muted)', '#9aacc0': 'var(--fp-muted)', '#7e92a9': 'var(--fp-muted)', '#73869a': 'var(--fp-muted)', '#b5c4d3': 'var(--fp-muted)', '#435565': 'var(--fp-border)', '#35465a': 'var(--fp-border)', '#33455a': 'var(--fp-border)', '#40536a': 'var(--fp-border)', '#4b5873': 'var(--fp-border)', '#3d4f65': 'var(--fp-border)', '#64758c': 'var(--fp-border)', '#7765a0': 'var(--fp-border)', '#34465a': 'var(--fp-border)', '#9ed1bd': 'var(--fp-success)', '#8fc4bb': 'var(--fp-success)', '#d9a0bf': 'var(--fp-warning)'}
 
-def toggle_visual_mode():
-    st.session_state.visual_mode = "Light" if st.session_state.visual_mode == "Dark" else "Dark"
-
-
 def apply_visual_mode():
     t = dict(THEME[st.session_state.visual_mode])
     dark = st.session_state.visual_mode == "Dark"
@@ -493,7 +494,9 @@ def apply_visual_mode():
     st.html("<style>:root {" + variables + ";color-scheme:" + ("dark" if dark else "light") + ";}" + THEME_WIDGET_CSS + "</style>")
 
 
-THEME_WIDGET_CSS = '\n/* Shared widget styling; button descendants inherit their state foreground. */\n.stApp,[data-testid="stAppViewContainer"],[data-testid="stHeader"] {background:var(--fp-bg);color:var(--fp-text);}\n.stApp p,.stApp label,.stApp li,.stApp h1,.stApp h2,.stApp h3,.stApp h4 {color:var(--fp-text);}\n.stApp a {color:var(--fp-accent);}\n[data-testid="stCaptionContainer"],input::placeholder,textarea::placeholder {color:var(--fp-muted)!important;opacity:1;}\n[data-testid="stForm"],[data-testid="stExpander"],details,details summary {background:var(--fp-panel)!important;color:var(--fp-text)!important;border-color:var(--fp-border)!important;}\n[data-baseweb="input"],[data-baseweb="base-input"],[data-baseweb="textarea"],[data-baseweb="select"]>div,input,textarea {background:var(--fp-panel)!important;color:var(--fp-text)!important;border-color:var(--fp-border)!important;caret-color:var(--fp-accent);}\n[data-baseweb="select"] span,[data-baseweb="select"] input {color:var(--fp-text)!important;}\n[data-baseweb="popover"],[data-baseweb="menu"],[role="listbox"],[role="option"],[role="tooltip"] {background:var(--fp-panel)!important;color:var(--fp-text)!important;}\n[role="option"]:hover,[role="option"][aria-selected="true"] {background:var(--fp-raised)!important;}\n.stButton button,.stFormSubmitButton button,.stDownloadButton button,.stLinkButton a {background:var(--fp-accent)!important;color:var(--fp-button_text)!important;border:1px solid var(--fp-accent)!important;transition:background .15s,border-color .15s;}\n.stButton button[kind="secondary"],.stFormSubmitButton button[kind="secondary"] {background:var(--fp-raised)!important;color:var(--fp-text)!important;border-color:var(--fp-border)!important;}\n.stApp button p,.stApp button span,.stApp button svg,.stApp button [data-testid="stMarkdownContainer"],.stLinkButton a p {color:inherit!important;}\n.stButton button:enabled:hover,.stFormSubmitButton button:enabled:hover,.stDownloadButton button:enabled:hover {background:var(--fp-hover)!important;color:var(--fp-button_text)!important;border-color:var(--fp-hover)!important;}\n.stButton button[kind="secondary"]:enabled:hover,.stFormSubmitButton button[kind="secondary"]:enabled:hover {background:var(--fp-panel)!important;color:var(--fp-accent)!important;border-color:var(--fp-accent)!important;}\n.stApp .stButton button:disabled,.stApp .stFormSubmitButton button:disabled,.stApp .stDownloadButton button:disabled {background:var(--fp-raised)!important;color:var(--fp-muted)!important;border-color:var(--fp-border)!important;opacity:1;cursor:not-allowed;}\ninput:disabled,textarea:disabled {color:var(--fp-muted)!important;-webkit-text-fill-color:var(--fp-muted)!important;}\n.stApp button:focus-visible,.stApp input:focus-visible,.stApp textarea:focus-visible {outline:3px solid var(--fp-accent)!important;outline-offset:3px;}\n[data-testid="stTabs"] [role="tablist"] {border-color:var(--fp-border);}\n[data-testid="stTabs"] [role="tab"] {background:transparent;color:var(--fp-muted);}\n[data-testid="stTabs"] [role="tab"][aria-selected="true"] {color:var(--fp-accent);}\n[data-baseweb="tab-highlight"],[data-testid="stProgressBar"] [role="progressbar"]>div {background:var(--fp-accent)!important;}\n[data-testid="stAlert"] {background:var(--fp-raised)!important;color:var(--fp-text)!important;border:1px solid var(--fp-border);border-left:4px solid var(--fp-accent);}\n[data-testid="stAlert"] p,[data-testid="stAlert"] svg {color:inherit!important;}\n[data-testid="stCode"],pre,code {background:var(--fp-raised)!important;color:var(--fp-text)!important;}\ntable,th,td,[data-testid="stMetricValue"],[data-testid="stMetricLabel"] {color:var(--fp-text)!important;border-color:var(--fp-border)!important;}\n[data-testid="stCheckbox"] label,[data-testid="stRadio"] label {color:var(--fp-text)!important;}\n.st-key-fp_theme_toggle {display:flex;justify-content:flex-end;}\n.st-key-fp_theme_toggle button {width:42px!important;height:42px;min-height:42px;border-radius:50%!important;padding:8px!important;background:var(--fp-raised)!important;color:var(--fp-accent)!important;border-color:var(--fp-border)!important;}\n.fp-main-brand {display:flex;align-items:center;gap:18px;margin:8px 0 12px;}\n.fp-main-brand .fp-emblem-image {width:66px;height:66px;flex-shrink:0;color:var(--fp-accent);}\n.fp-main-brand h1 {margin:0;padding:0;font-size:clamp(26px,4vw,44px);letter-spacing:.08em;line-height:1.15;}\n.fp-main-brand .fp-year {color:var(--fp-accent);font-size:11px;letter-spacing:.3em;margin-top:5px;}\n@media(prefers-reduced-motion:reduce) {* {transition:none!important;}}\n'
+THEME_WIDGET_CSS = '\n/* Shared widget styling; button descendants inherit their state foreground. */\n.stApp,[data-testid="stAppViewContainer"],[data-testid="stHeader"] {background:var(--fp-bg);color:var(--fp-text);}\n.stApp p,.stApp label,.stApp li,.stApp h1,.stApp h2,.stApp h3,.stApp h4 {color:var(--fp-text);}\n.stApp a {color:var(--fp-accent);}\n[data-testid="stCaptionContainer"],input::placeholder,textarea::placeholder {color:var(--fp-muted)!important;opacity:1;}\n[data-testid="stForm"],[data-testid="stExpander"],details,details summary {background:var(--fp-panel)!important;color:var(--fp-text)!important;border-color:var(--fp-border)!important;}\n[data-baseweb="input"],[data-baseweb="base-input"],[data-baseweb="textarea"],[data-baseweb="select"]>div,input,textarea {background:var(--fp-panel)!important;color:var(--fp-text)!important;border-color:var(--fp-border)!important;caret-color:var(--fp-accent);}\n[data-baseweb="select"] span,[data-baseweb="select"] input {color:var(--fp-text)!important;}\n[data-baseweb="popover"],[data-baseweb="menu"],[role="listbox"],[role="option"],[role="tooltip"] {background:var(--fp-panel)!important;color:var(--fp-text)!important;}\n[role="option"]:hover,[role="option"][aria-selected="true"] {background:var(--fp-raised)!important;}\n.stButton button,.stFormSubmitButton button,.stDownloadButton button,.stLinkButton a {background:var(--fp-accent)!important;color:var(--fp-button_text)!important;border:1px solid var(--fp-accent)!important;transition:background .15s,border-color .15s;}\n.stButton button[kind="secondary"],.stFormSubmitButton button[kind="secondary"] {background:var(--fp-raised)!important;color:var(--fp-text)!important;border-color:var(--fp-border)!important;}\n.stApp button p,.stApp button span,.stApp button svg,.stApp button [data-testid="stMarkdownContainer"],.stLinkButton a p {color:inherit!important;}\n.stButton button:enabled:hover,.stFormSubmitButton button:enabled:hover,.stDownloadButton button:enabled:hover {background:var(--fp-hover)!important;color:var(--fp-button_text)!important;border-color:var(--fp-hover)!important;}\n.stButton button[kind="secondary"]:enabled:hover,.stFormSubmitButton button[kind="secondary"]:enabled:hover {background:var(--fp-panel)!important;color:var(--fp-accent)!important;border-color:var(--fp-accent)!important;}\n.stApp .stButton button:disabled,.stApp .stFormSubmitButton button:disabled,.stApp .stDownloadButton button:disabled {background:var(--fp-raised)!important;color:var(--fp-muted)!important;border-color:var(--fp-border)!important;opacity:1;cursor:not-allowed;}\ninput:disabled,textarea:disabled {color:var(--fp-muted)!important;-webkit-text-fill-color:var(--fp-muted)!important;}\n.stApp button:focus-visible,.stApp input:focus-visible,.stApp textarea:focus-visible {outline:3px solid var(--fp-accent)!important;outline-offset:3px;}\n[data-testid="stTabs"] [role="tablist"] {border-color:var(--fp-border);}\n[data-testid="stTabs"] [role="tab"] {background:transparent;color:var(--fp-muted);}\n[data-testid="stTabs"] [role="tab"][aria-selected="true"] {color:var(--fp-accent);}\n[data-baseweb="tab-highlight"],[data-testid="stProgressBar"] [role="progressbar"]>div {background:var(--fp-accent)!important;}\n[data-testid="stAlert"] {background:var(--fp-raised)!important;color:var(--fp-text)!important;border:1px solid var(--fp-border);border-left:4px solid var(--fp-accent);}\n[data-testid="stAlert"] p,[data-testid="stAlert"] svg {color:inherit!important;}\n[data-testid="stCode"],pre,code {background:var(--fp-raised)!important;color:var(--fp-text)!important;}\ntable,th,td,[data-testid="stMetricValue"],[data-testid="stMetricLabel"] {color:var(--fp-text)!important;border-color:var(--fp-border)!important;}\n[data-testid="stCheckbox"] label,[data-testid="stRadio"] label {color:var(--fp-text)!important;}\n.fp-main-brand {display:flex;align-items:center;gap:18px;margin:8px 0 12px;}\n.fp-main-brand .fp-emblem-image {width:66px;height:66px;flex-shrink:0;color:var(--fp-accent);}\n.fp-main-brand h1 {margin:0;padding:0;font-size:clamp(26px,4vw,44px);letter-spacing:.08em;line-height:1.15;}\n.fp-main-brand .fp-year {color:var(--fp-accent);font-size:11px;letter-spacing:.3em;margin-top:5px;}\n@media(prefers-reduced-motion:reduce) {* {transition:none!important;}}\n'
+
+THEME_WIDGET_CSS += '\n.st-key-fp_theme_selector [role="radiogroup"] {\n    width:fit-content;\n    margin-left:auto;\n    display:flex;\n    flex-wrap:nowrap;\n    gap:4px;\n    padding:4px;\n    border:1px solid var(--fp-border);\n    border-radius:999px;\n    background:var(--fp-panel);\n}\n.st-key-fp_theme_selector label[data-baseweb="radio"] {\n    margin:0!important;\n    padding:8px 15px;\n    border-radius:999px;\n    cursor:pointer;\n    color:var(--fp-muted)!important;\n}\n.st-key-fp_theme_selector label[data-baseweb="radio"] > div:first-child { display:none; }\n.st-key-fp_theme_selector label[data-baseweb="radio"] p {\n    color:inherit!important;\n    margin:0;\n    font-size:13px;\n    font-weight:600;\n    white-space:nowrap;\n}\n.st-key-fp_theme_selector label[data-baseweb="radio"]:has(input:checked) {\n    background:var(--fp-accent);\n    color:var(--fp-button_text)!important;\n}\n.st-key-fp_theme_selector label[data-baseweb="radio"]:hover {\n    box-shadow:inset 0 0 0 1px var(--fp-accent);\n}\n.st-key-fp_theme_selector label[data-baseweb="radio"]:has(input:focus-visible) {\n    outline:2px solid var(--fp-accent);\n    outline-offset:3px;\n}\n'
 
 apply_visual_mode()
 
@@ -2652,10 +2655,6 @@ def navigate_to(destination):
 
 
 with st.sidebar:
-    dark_mode = st.session_state.visual_mode == "Dark"
-    st.button("", icon=":material/dark_mode:" if dark_mode else ":material/light_mode:",
-              key="fp_theme_toggle", on_click=toggle_visual_mode,
-              help="Dark mode — switch to light mode" if dark_mode else "Light mode — switch to dark mode")
     render(f"""
 <div class="fp-side-brand">
     <div class="fp-side-emblem" aria-hidden="true">
@@ -2758,7 +2757,16 @@ render(
     '</div>'
 )
 
-render(f'<div class="fp-main-brand">{emblem_image()}<div><h1>FUTUREPATH</h1><div class="fp-year">2176 / ASSIGNED FUTURES</div></div></div>')
+brand_column, theme_column = st.columns([3, 1.5], vertical_alignment="center")
+with brand_column:
+    render(f'<div class="fp-main-brand">{emblem_image()}<div><h1>FUTUREPATH</h1><div class="fp-year">2176 / ASSIGNED FUTURES</div></div></div>')
+with theme_column:
+    with st.container(key="fp_theme_selector"):
+        st.radio(
+            "Color theme", ["Dark", "Light"], key="visual_mode", horizontal=True,
+            format_func=lambda mode: "☾ Dark" if mode == "Dark" else "☀ Light",
+            label_visibility="collapsed",
+        )
 st.caption(
     "OFFICIAL CITIZEN PORTAL | ASSIGNED FUTURES PROGRAM"
 )
@@ -3239,13 +3247,15 @@ render("""
     right: 0;
     z-index: 999;
     box-sizing: border-box;
-    padding: .75rem 1.5rem calc(.75rem + env(safe-area-inset-bottom));
+    padding: .75rem 9rem calc(.75rem + env(safe-area-inset-bottom)) 1.5rem;
     background: var(--fp-bg);
     border-top: 1px solid var(--fp-border);
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: .5rem 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+    gap: .2rem;
     color: var(--fp-muted);
     font-size: 11px;
     line-height: 1.7;
@@ -3260,7 +3270,9 @@ render("""
     font-weight: 600;
 }
 @media (max-width: 600px) {
-    .fp-page-footer { flex-direction: column; gap: .2rem; padding-left: 1rem; padding-right: 1rem; }
+    .fp-page-footer { padding-left: 1rem; padding-right: 8rem; }
+    .stMain .block-container,
+    [data-testid="stMainBlockContainer"] { padding-bottom: calc(10rem + env(safe-area-inset-bottom)); }
 }
 </style>
 <footer class="fp-page-footer" aria-label="Project credits and copyright">
