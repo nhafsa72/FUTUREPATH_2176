@@ -508,6 +508,22 @@ THEME_WIDGET_CSS = '\n/* Shared widget styling; button descendants inherit their
 
 THEME_WIDGET_CSS += '\n/* The main pane provides the footer width as the sidebar resizes or collapses. */\n[data-testid="stMain"] {\n    container-type:inline-size;\n    min-width:0;\n}\n[data-testid="stMainBlockContainer"] {\n    max-width:none;\n    width:100%;\n    box-sizing:border-box;\n    padding-left:clamp(1rem,3vw,3rem);\n    padding-right:clamp(1rem,3vw,3rem);\n}\n.st-key-fp_theme_toggle {\n    display:flex;\n    justify-content:flex-end;\n}\n.st-key-fp_theme_toggle button {\n    width:auto!important;\n    min-width:116px;\n    min-height:42px;\n    padding:8px 18px!important;\n    border-radius:999px!important;\n    white-space:nowrap;\n    box-shadow:0 2px 8px #0000000d;\n}\n.st-key-fp_theme_toggle button:hover [data-testid="stIconMaterial"] {\n    transform:rotate(20deg);\n}\n.st-key-fp_theme_toggle [data-testid="stIconMaterial"] {\n    transition:transform .2s ease;\n}\n@media(prefers-reduced-motion:reduce) {\n    .st-key-fp_theme_toggle [data-testid="stIconMaterial"] {transition:none;}\n}\n'
 
+THEME_WIDGET_CSS += """
+/* Streamlit's content-width widget wrapper must fill its header column. */
+.st-key-fp_theme_toggle {
+    width:100% !important;
+    align-self:stretch;
+    display:flex;
+    justify-content:flex-end;
+}
+.st-key-fp_theme_toggle > div {
+    width:100%;
+    display:flex;
+    justify-content:flex-end;
+}
+.st-key-fp_theme_toggle button { margin-left:auto; }
+"""
+
 apply_visual_mode()
 
 # ============================================================
