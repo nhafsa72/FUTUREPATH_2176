@@ -3227,6 +3227,34 @@ elif selected_page == "Resources":
 
 
 # ============================================================
-# END OF FUTUREPATH 2176 — GLOBAL FOOTER MOVED TO SIDEBAR
+# GLOBAL PAGE FOOTER
 # ============================================================
 
+render("""
+<style>
+.fp-page-footer {
+    margin-top: 3rem;
+    padding: 1.2rem 0 .5rem;
+    border-top: 1px solid var(--fp-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    color: var(--fp-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    letter-spacing: .04em;
+}
+.fp-page-footer strong {
+    color: var(--fp-text);
+    font-weight: 600;
+}
+@media (max-width: 600px) {
+    .fp-page-footer { flex-direction: column; margin-top: 2rem; }
+}
+</style>
+<footer class="fp-page-footer" aria-label="Project credits and copyright">
+    <span>Idea, design &amp; execution by <strong>Hafsa Nafees</strong></span>
+    <span>© 2026 Hafsa Nafees. All rights reserved.</span>
+</footer>
+""")
